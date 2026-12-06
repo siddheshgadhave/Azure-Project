@@ -54,6 +54,16 @@ Tables configured by default:
 **Pipeline parameters** (`incremental_ingestion`): `schema`, `table`, `cdc_col`, and an optional `from_date`
 (set it to force a backfill from a specific value, leave empty for normal incremental runs).
 
+## Screenshots
+
+**`incremental_loop`** — the ForEach over the table list, with the `alerts` Web activity on the failure path:
+
+![incremental_loop pipeline in ADF Studio](docs/images/incremental_loop_pipeline.png)
+
+**Inside `ForEach1`** — Lookup (`last_cdc`), Set variable (`current`), Copy (`AzureSQLToLake`) and the `if_incremental_data` condition:
+
+![Activities inside ForEach1](docs/images/incremental_loop_foreach_activities.png)
+
 ## Repository layout
 
 This is an ADF **Git-integration** repository, so the folder names are dictated by ADF and must not be renamed or
