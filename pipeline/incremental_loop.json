@@ -8,11 +8,6 @@
 				"dependsOn": [],
 				"userProperties": [],
 				"typeProperties": {
-					"items": {
-						"value": "@pipeline().parameters.loop_input",
-						"type": "Expression"
-					},
-					"isSequential": true,
 					"activities": [
 						{
 							"name": "AzureSQLToLake",
@@ -70,22 +65,22 @@
 							},
 							"inputs": [
 								{
-									"referenceName": "azure_sql",
+									"referenceName": "azure_sql1",
 									"type": "DatasetReference"
 								}
 							],
 							"outputs": [
 								{
-									"referenceName": "parquet_dynamic",
+									"referenceName": "Parquet1_dynamic",
 									"type": "DatasetReference",
 									"parameters": {
 										"container": "bronze",
-										"file": {
-											"value": "@concat(item().table,'_',variables('current'))",
-											"type": "Expression"
-										},
 										"folder": {
 											"value": "@item().table",
+											"type": "Expression"
+										},
+										"file": {
+											"value": "@concat(item().table,'_',variables('current'))",
 											"type": "Expression"
 										}
 									}
@@ -117,7 +112,7 @@
 									}
 								},
 								"dataset": {
-									"referenceName": "json_dynamic",
+									"referenceName": "Json1_dyanamic",
 									"type": "DatasetReference",
 									"parameters": {
 										"container": "bronze",
@@ -180,16 +175,16 @@
 										"userProperties": [],
 										"typeProperties": {
 											"dataset": {
-												"referenceName": "parquet_dynamic",
+												"referenceName": "Parquet1_dynamic",
 												"type": "DatasetReference",
 												"parameters": {
 													"container": "bronze",
-													"file": {
-														"value": "@concat(item().table,'_',variables('current'))",
-														"type": "Expression"
-													},
 													"folder": {
 														"value": "@item().table",
+														"type": "Expression"
+													},
+													"file": {
+														"value": "@concat(item().table,'_',variables('current'))",
 														"type": "Expression"
 													}
 												}
@@ -257,7 +252,7 @@
 										},
 										"inputs": [
 											{
-												"referenceName": "json_dynamic",
+												"referenceName": "Json1_dyanamic",
 												"type": "DatasetReference",
 												"parameters": {
 													"container": "bronze",
@@ -271,7 +266,7 @@
 										],
 										"outputs": [
 											{
-												"referenceName": "json_dynamic",
+												"referenceName": "Json1_dyanamic",
 												"type": "DatasetReference",
 												"parameters": {
 													"container": "bronze",
@@ -296,6 +291,10 @@
 											"secureInput": false
 										},
 										"userProperties": [],
+										"linkedServiceName": {
+											"referenceName": "azure_sql",
+											"type": "LinkedServiceReference"
+										},
 										"typeProperties": {
 											"scripts": [
 												{
@@ -313,34 +312,6 @@
 							}
 						}
 					]
-				}
-			},
-			{
-				"name": "alerts",
-				"type": "WebActivity",
-				"dependsOn": [
-					{
-						"activity": "ForEach1",
-						"dependencyConditions": [
-							"Failed"
-						]
-					}
-				],
-				"policy": {
-					"timeout": "0.12:00:00",
-					"retry": 0,
-					"retryIntervalInSeconds": 30,
-					"secureOutput": false,
-					"secureInput": false
-				},
-				"userProperties": [],
-				"typeProperties": {
-					"method": "POST",
-					"url": "https://prod-13.northcentralus.logic.azure.com:443/workflows/f01bcdf8dae04b3f82ff209caab03e2e/triggers/When_an_HTTP_request_is_received/paths/invoke?api-version=2016-10-01&sp=%2Ftriggers%2FWhen_an_HTTP_request_is_received%2Frun&sv=1.0&sig=v-Pwra8vEofjLfS5LhcwJwlSVT5RQ423wS-gRkmicgU",
-					"body": {
-						"value": "{\n    \"pipeline_name\":\"@{pipeline().Pipeline}\",\n    \"pipeline_run_id\":\"@{pipeline().RunId}\"\n}",
-						"type": "Expression"
-					}
 				}
 			}
 		],
