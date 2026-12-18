@@ -1,10 +1,6 @@
 {
 	"name": "parquet_dynamic",
 	"properties": {
-		"linkedServiceName": {
-			"referenceName": "datalake",
-			"type": "LinkedServiceReference"
-		},
 		"parameters": {
 			"container": {
 				"type": "string"

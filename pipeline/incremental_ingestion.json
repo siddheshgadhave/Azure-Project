@@ -58,13 +58,13 @@
 				},
 				"inputs": [
 					{
-						"referenceName": "azure_sql",
+						"referenceName": "azure_sql1",
 						"type": "DatasetReference"
 					}
 				],
 				"outputs": [
 					{
-						"referenceName": "parquet_dynamic",
+						"referenceName": "Parquet1_dynamic",
 						"type": "DatasetReference",
 						"parameters": {
 							"container": "bronze",
@@ -105,7 +105,7 @@
 						}
 					},
 					"dataset": {
-						"referenceName": "json_dynamic",
+						"referenceName": "Json1_dyanamic",
 						"type": "DatasetReference",
 						"parameters": {
 							"container": "bronze",
@@ -168,16 +168,16 @@
 							"userProperties": [],
 							"typeProperties": {
 								"dataset": {
-									"referenceName": "parquet_dynamic",
+									"referenceName": "Parquet1_dynamic",
 									"type": "DatasetReference",
 									"parameters": {
 										"container": "bronze",
-										"file": {
-											"value": "@concat(pipeline().parameters.table,'_',variables('current'))",
-											"type": "Expression"
-										},
 										"folder": {
 											"value": "@pipeline().parameters.table",
+											"type": "Expression"
+										},
+										"file": {
+											"value": "@concat(pipeline().parameters.table,'_',variables('current'))",
 											"type": "Expression"
 										}
 									}
@@ -245,21 +245,18 @@
 							},
 							"inputs": [
 								{
-									"referenceName": "json_dynamic",
+									"referenceName": "Json1_dyanamic",
 									"type": "DatasetReference",
 									"parameters": {
 										"container": "bronze",
-										"folder": {
-											"value": "@{pipeline().parameters.table}_cdc",
-											"type": "Expression"
-										},
+										"folder": "cdc",
 										"file": "empty.json"
 									}
 								}
 							],
 							"outputs": [
 								{
-									"referenceName": "json_dynamic",
+									"referenceName": "Json1_dyanamic",
 									"type": "DatasetReference",
 									"parameters": {
 										"container": "bronze",
